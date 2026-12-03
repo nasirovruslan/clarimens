@@ -486,3 +486,393 @@ GÜN 3 — ADDIM 2.1
 Backend routes qovluğunun yaradılması və real Register API sisteminin hazırlanması.
 
 Login, JWT, admin authorization və deploy hələ tamamlanmayıb.
+
+
+---
+
+# CLARIMENS — GÜN 3 — DAVAMETMƏ QEYDİ
+
+**Tarix:** 04.12.2026
+
+**Son mərhələ:** GÜN 3 — ADDIM 3.17.3
+
+**Layihənin adı:** CLARIMENS
+
+**Sloqan:** Knowledge Made Clear
+
+**Layihənin tamamlanma hədəfi:** 07.12.2026
+
+**Təqdimata hazırlıq:** 08–09.12.2026
+
+**Diplomun rəsmi təhvil tarixi:** 10.12.2026
+
+## 1. Layihənin məqsədi
+
+CLARIMENS mürəkkəb bilikləri sadə dildə izah edən və insanların bir-birindən öyrənməsinə imkan yaradan bilik platformasıdır.
+
+Əsas funksiyalar:
+
+- Bilik məqalələri
+- Mövzu kitabxanası
+- Kateqoriyalar
+- Sadə izahlar və nümunələr
+- Sual-cavab sistemi
+- Müzakirələr
+- Bilik testləri
+- İstifadəçi profili
+- Qiymətləndirmə və reputasiya sistemi
+- Admin paneli
+
+Süni intellekt funksiyası diplom təqdimatından sonra əlavə edilə bilər.
+
+## 2. Müəllimin diplom tələbləri
+
+Frontend:
+
+- React
+- TypeScript
+- Tailwind CSS
+- Redux Toolkit
+- RTK Query
+- React Router
+
+Funksional tələblər:
+
+- Real qeydiyyat və giriş sistemi
+- Backend və database bağlantısı
+- İstifadəçi və admin rolları
+- Backend səviyyəsində səlahiyyətlərin qorunması
+- Admin paneli
+- İstifadəçilərin və kontentin idarə edilməsi
+- CRUD əməliyyatları
+- Təhlükəsiz şifrə saxlanılması
+- İşlək və internetdən əlçatan sayt
+
+Deployment:
+
+- Frontend — Vercel
+- Backend — Render
+- PostgreSQL — internet üzərindən əlçatan database
+- Production API bağlantısı
+- Environment variables
+- CORS konfiqurasiyası
+- Deployment sonrası funksional testlər
+
+## 3. Layihənin texnologiyaları
+
+Frontend:
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Redux Toolkit
+- RTK Query
+- React Router
+- Motion
+- Lucide React
+
+Backend:
+
+- Node.js
+- Express.js
+- PostgreSQL
+- bcrypt
+- JSON Web Token (JWT)
+- dotenv
+- cors
+- pg
+
+## 4. Layihənin yerləşdiyi ünvan
+
+D:\Diplom isi_03.12.2026\clarimens
+
+Frontend qovluğu:
+
+D:\Diplom isi_03.12.2026\clarimens\frontend
+
+Backend qovluğu:
+
+D:\Diplom isi_03.12.2026\clarimens\backend
+
+## 5. GitHub
+
+Repository:
+
+https://github.com/nasirovruslan/clarimens
+
+Branch: main
+
+İlkin commit: 4215fbf
+
+Qeydiyyat sisteminin commit-i: 5f85c4a
+
+Son təsdiqlənmiş commit mesajı:
+
+Implement full-stack user registration
+
+Login və middleware dəyişiklikləri hələ GitHub-a göndərilməyib.
+
+## 6. Tamamlanmış frontend işləri
+
+- React + TypeScript layihəsi yaradılıb.
+- Tailwind CSS quraşdırılıb.
+- Navbar hazırlanıb.
+- Ana səhifənin ilkin dizaynı hazırlanıb.
+- React Router konfiqurasiya edilib.
+- Redux store yaradılıb.
+- Redux Provider əlavə edilib.
+- RTK Query konfiqurasiya edilib.
+- Register səhifəsi hazırlanıb.
+- Ad və soyad üçün ayrı xanalar yaradılıb.
+- Email və şifrə yoxlamaları əlavə edilib.
+- Şifrənin təkrar daxil edilməsi əlavə edilib.
+- Şifrəni göstərmək və gizlətmək funksiyası hazırlanıb.
+- Loading, error və success vəziyyətləri hazırlanıb.
+- Frontend real backend API-yə qoşulub.
+- Brauzerdən qeydiyyat uğurla test edilib.
+- Qeydiyyatdan keçən istifadəçinin database-də saxlanılması təsdiqlənib.
+- Frontend build uğurla tamamlanıb.
+
+Qeyd: Build zamanı JavaScript bundle ölçüsü ilə bağlı xəbərdarlıq var. Build uğurludur. Optimallaşdırma sonrakı mərhələyə saxlanılıb.
+
+## 7. Tamamlanmış backend işləri
+
+- Express server yaradılıb.
+- PostgreSQL quraşdırılıb.
+- clarimens database yaradılıb.
+- clarimens_app database istifadəçisi yaradılıb.
+- Database bağlantısı test edilib.
+- users cədvəli yaradılıb.
+- Database istifadəçisinə lazımi icazələr verilib.
+- Register API yaradılıb.
+- Login API yaradılıb.
+- Şifrələr bcrypt ilə hash edilir.
+- Təkrarlanan email bloklanır.
+- Yanlış email və qısa şifrə yoxlanılır.
+- SQL sorğularında parametrli query istifadə edilir.
+- JWT_SECRET konfiqurasiya edilib.
+- JWT tokenin etibarlılıq müddəti 1 gündür.
+- Authentication Middleware yaradılıb.
+- Authorization Middleware yaradılıb.
+- İstifadəçinin cari rolu database-dən oxunur.
+- Qorunan API-lər yaradılıb.
+
+## 8. Mövcud API-lər
+
+GET /
+
+GET /api/health
+
+POST /api/auth/register
+
+POST /api/auth/login
+
+GET /api/auth/me
+
+GET /api/auth/admin-check
+
+Register və Login açıq API-lərdir.
+
+Me API etibarlı JWT token tələb edir.
+
+Admin-check API etibarlı JWT token və admin rolu tələb edir.
+
+## 9. Bu gün uğurla tamamlanmış testlər
+
+- Düzgün məlumatlarla qeydiyyat.
+- Təkrarlanan emailin bloklanması.
+- Yanlış email formatının bloklanması.
+- Qısa şifrənin bloklanması.
+- Boş xanaların yoxlanılması.
+- Uyğun olmayan şifrələrin bloklanması.
+- İstifadəçinin PostgreSQL-də saxlanılması.
+- Şifrənin hash formasında saxlanılması.
+- Düzgün email və şifrə ilə giriş.
+- Yanlış şifrə ilə girişin bloklanması.
+- Mövcud olmayan email ilə girişin bloklanması.
+- JWT tokenin yaradılması.
+- JWT imzasının təsdiqlənməsi.
+- Tokensiz qorunan API-yə girişin bloklanması.
+- Etibarsız tokenlə girişin bloklanması.
+- Etibarlı tokenlə istifadəçi məlumatlarının alınması.
+- Adi istifadəçinin admin API-yə girişinin bloklanması.
+
+Admin hesabı ilə müsbət giriş testi hələ edilməyib.
+
+## 10. Database-də təsdiqlənmiş test istifadəçiləri
+
+ID 1:
+
+Ad: Test User
+
+Email: test@clarimens.example
+
+Rol: user
+
+ID 2:
+
+Ad: Murad Əliyev
+
+Email: murad@clarimens.example
+
+Rol: user
+
+Hər iki istifadəçinin şifrəsi hash formasında saxlanılıb.
+
+## 11. Admin hesabının hazırkı vəziyyəti
+
+Admin hesabının adı:
+
+CLARIMENS Admin
+
+Email:
+
+admin@clarimens.example
+
+Admin üçün 32 simvolluq təsadüfi şifrə yaradılıb.
+
+Şifrə Google Password Manager-də saxlanılıb.
+
+Google Password Manager üçün istifadə edilən sayt ünvanı:
+
+http://127.0.0.1:5173
+
+Vacib:
+
+- Admin şifrəsi yaradılıb və saxlanılıb.
+- Admin hesabının database-də qeydiyyatı hələ təsdiqlənməyib.
+- Admin rolu hələ verilməyib.
+- Admin API-yə uğurlu giriş hələ test edilməyib.
+- Kompüter söndürüldükdən sonra PowerShell dəyişənləri silinəcək.
+- Növbəti iş sessiyasında şifrə Google Password Manager-dən götürülməlidir.
+- Şifrə terminala birbaşa əmr kimi yapışdırılmamalıdır.
+- Read-Host -AsSecureString üsulu ilə şifrə daxil edilərkən yalnız bir simvol qəbul olunması problemi müşahidə edilib.
+- Bu problemin dəqiq səbəbi müəyyən edilməyib.
+- Növbəti sessiyada şifrəni təhlükəsiz şəkildə dəyişənə götürmək üçün alternativ üsul istifadə edilməlidir.
+
+## 12. Növbəti iş sessiyasının başlanğıcı
+
+Davam ediləcək mərhələ:
+
+GÜN 3 — ADDIM 3.17.3 — Admin hesabının qeydiyyatı.
+
+İş ardıcıllığı:
+
+1. VS Code-da clarimens layihəsini aç.
+2. Backend serverini başlat.
+3. Frontend serverini başlat.
+4. Google Password Manager-dən saxlanılmış admin şifrəsini götür.
+5. Admin hesabını qeydiyyatdan keçir.
+6. PostgreSQL vasitəsilə həmin hesabın rolunu admin et.
+7. Admin hesabı ilə Login API-ni test et.
+8. Admin tokeni ilə admin-check API-ni test et.
+9. Frontend Login səhifəsini hazırla.
+10. Login üçün RTK Query mutation yarat.
+11. Redux auth slice yarat.
+12. İstifadəçi sessiyasını idarə et.
+13. Logout funksiyası yarat.
+14. Protected Routes yarat.
+15. Navbar-ı istifadəçinin giriş vəziyyətinə uyğunlaşdır.
+16. Frontend və backend testlərini tamamla.
+17. Dəyişiklikləri GitHub-a göndər.
+
+## 13. Serverlərin başladılması
+
+Backend terminalında:
+
+cd "D:\Diplom isi_03.12.2026\clarimens\backend"
+
+node index.js
+
+Backend ünvanı:
+
+http://localhost:5000
+
+Frontend üçün ayrı terminalda:
+
+cd "D:\Diplom isi_03.12.2026\clarimens\frontend"
+
+npm run dev
+
+Frontend ünvanı:
+
+http://localhost:5173
+
+Test əmrləri üçün ayrıca PowerShell terminalından istifadə edilir.
+
+## 14. Qalan əsas işlər
+
+- Admin hesabının tamamlanması
+- Frontend Login sistemi
+- Redux authentication sistemi
+- Logout
+- Protected Routes
+- Kateqoriyalar
+- Məqalələr
+- Məqalələrin detalları
+- Axtarış və filtr
+- Sual-cavab sistemi
+- Bilik testləri
+- Qiymətləndirmə sistemi
+- İstifadəçi profili
+- Admin paneli
+- CRUD əməliyyatları
+- Database schema faylları
+- Login və Register üçün rate limiting
+- Production təhlükəsizlik yoxlamaları
+- Responsive dizayn
+- Frontend deployment
+- Backend deployment
+- Production database
+- Yekun funksional testlər
+- Diplom təqdimatına hazırlıq
+
+## 15. Təhlükəsizlik qaydaları
+
+- .env faylı GitHub-a göndərilməməlidir.
+- JWT_SECRET paylaşılmamalıdır.
+- Database şifrəsi paylaşılmamalıdır.
+- Admin şifrəsi paylaşılmamalıdır.
+- JWT tokenin özü terminal nəticələrində və ekran görüntülərində göstərilməməlidir.
+- Şifrələr progress faylına yazılmamalıdır.
+- Əvvəllər ekranda görünmüş JWT_SECRET-in dəyişdirilməsi ayrıca dəqiqləşdirilməlidir.
+- Production üçün ayrıca təhlükəsiz məxfi açarlar və admin şifrəsi yaradılmalıdır.
+- Lokal testlərin uğurlu olması bütün təhlükəsizlik risklərinin aradan qaldırılması demək deyil.
+
+## 16. Vaxt planı
+
+04 dekabr — Authentication sisteminin tamamlanması və əsas funksiyalara keçid.
+
+05 dekabr — Məqalələr, kateqoriyalar, icma və əsas funksiyalar.
+
+06 dekabr — Admin paneli, CRUD və inteqrasiya.
+
+07 dekabr — Deployment və yekun testlər.
+
+08–09 dekabr — Kodların öyrənilməsi, texnologiyaların izahı və diplom təqdimatına hazırlıq.
+
+10 dekabr — Rəsmi təhvil tarixi.
+
+Bu plan hədəfdir, zəmanət deyil. Vaxt çatışmazlığı yaranarsa, müəllimin məcburi tələblərinə üstünlük verilməlidir.
+
+## 17. İşləmə qaydaları
+
+- İzahlar Azərbaycan dilində və sadə formada verilməlidir.
+- Hər addım ayrı-ayrılıqda izah edilməlidir.
+- Mümkün olduqda tam fayl kodları təqdim edilməlidir.
+- Hansı terminaldan istifadə ediləcəyi dəqiq göstərilməlidir.
+- Yeni terminalın lazım olub-olmadığı bildirilməlidir.
+- Ctrl + C düyməsinin nə zaman basılacağı izah edilməlidir.
+- Hər mərhələ test edilmədən növbəti mərhələyə keçilməməlidir.
+- Test edilməmiş iş tamamlanmış hesab edilməməlidir.
+- Diplom təqdimatı üçün kodların məntiqi də izah edilməlidir.
+- Hər iş gününün sonunda CLARIMENS_PROGRESS.md yenilənməlidir.
+
+**SON DAYANMA NÖQTƏSİ:**
+
+GÜN 3 — ADDIM 3.17.3
+
+Admin şifrəsi saxlanılıb. Admin hesabının qeydiyyatı, admin rolunun verilməsi və admin giriş testi qalıb.
+
+---
