@@ -1,0 +1,98 @@
+{
+  "navbar": {
+    "home": "Ana səhifə",
+    "explore": "Kəşf et",
+    "categories": "Kateqoriyalar",
+    "community": "KNOWHUB",
+    "login": "Giriş",
+    "register": "Qeydiyyat",
+    "profile": "Profil",
+    "admin": "Admin paneli",
+    "logout": "Çıxış",
+    "search": "Axtarış",
+    "language": "Dil seçimi",
+    "theme": "Görünüş rejimi",
+    "ai": "CLARIMENS AI",
+    "creator": "Layihənin yaradıcısı"
+  },
+  "common": {
+    "loading": "Yüklənir...",
+    "error": "Xəta baş verdi",
+    "save": "Yadda saxla",
+    "cancel": "Ləğv et",
+    "edit": "Redaktə et",
+    "delete": "Sil",
+    "refresh": "Yenilə",
+    "back": "Geri qayıt",
+    "search": "Axtar",
+    "all": "Hamısı",
+    "close": "Bağla",
+    "yes": "Bəli",
+    "no": "Xeyr",
+    "retry": "Yenidən cəhd et"
+  },
+  "home": {
+    "badge": "Yeni nəsil bilik platforması",
+    "description": "Mürəkkəb bilikləri sadələşdir. Yeni dünyalar kəşf et, düşüncəni genişləndir və öyrənməyin gücünü hiss et.",
+    "startExploring": "Kəşf etməyə başla",
+    "features": {
+      "library": {
+        "title": "Bilik kitabxanası",
+        "description": "Yeni biliklər kəşf et."
+      },
+      "explanations": {
+        "title": "Sadə izahlar",
+        "description": "Mürəkkəb mövzuları asanlıqla anla."
+      },
+      "community": {
+        "title": "Kollektiv bilik",
+        "description": "Soruş, paylaş və birlikdə öyrən."
+      },
+      "discovery": {
+        "title": "Kəşf dünyası",
+        "description": "Dünyaya fərqli baxış qazan."
+      }
+    }
+  },
+  "explore": {
+    "badge": "Bilik Kitabxanası",
+    "title": "Kəşf et",
+    "description": "Yeni biliklər və maraqlı mövzular kəşf et. Mürəkkəb anlayışları sadə və anlaşılan formada öyrən.",
+    "searchPlaceholder": "Məqalə axtar...",
+    "searchLabel": "Məqalə axtar",
+    "categoryLabel": "Kateqoriya seç",
+    "categoriesLoading": "Kateqoriyalar yüklənir...",
+    "allCategories": "Bütün kateqoriyalar",
+    "categoriesError": "Kateqoriyaları yükləmək mümkün olmadı.",
+    "articlesLoading": "Məqalələr yüklənir...",
+    "articlesError": "Məqalələri yükləmək mümkün olmadı.",
+    "retry": "Yenidən yoxla",
+    "articleCount": "{{filtered}} / {{total}} məqalə",
+    "noArticles": "Məqalə tapılmadı",
+    "emptyCategory": "Bu kateqoriyada hələ məqalə yoxdur.",
+    "noSearchResults": "Başqa söz və ya kateqoriya ilə axtarış et.",
+    "clearFilters": "Filtrləri təmizlə",
+    "readArticle": "Məqaləni oxu"
+  },
+  "articleDetail": {
+    "backToArticles": "Məqalələrə qayıt",
+    "loading": "Məqalə yüklənir...",
+    "errorTitle": "Məqaləni göstərmək mümkün olmadı",
+    "errorDescription": "Məqalə mövcud olmaya bilər və ya bağlantı problemi yaranıb.",
+    "retry": "Yenidən yoxla",
+       "backToOtherArticles": "Digər məqalələrə qayıt"
+  },
+  "categories": {
+    "badge": "Bilik kitabxanası",
+    "title": "Bilik",
+    "titleHighlight": "kateqoriyaları",
+    "description": "Maraq dairənə uyğun bilik sahəsini seç, yeni anlayışlar öyrən və dünyanı daha aydın kəşf et.",
+    "loading": "Kateqoriyalar yüklənir...",
+    "errorTitle": "Məlumatları yükləmək mümkün olmadı",
+    "errorDescription": "Zəhmət olmasa, yenidən cəhd et.",
+    "empty": "Hələ heç bir kateqoriya əlavə edilməyib.",
+    "categoryCount": "{{total}} bilik kateqoriyası",
+    "defaultDescription": "Bu bilik sahəsi haqqında daha çox öyrən.",
+    "knowledgeArea": "Bilik sahəsi"
+  }
+}

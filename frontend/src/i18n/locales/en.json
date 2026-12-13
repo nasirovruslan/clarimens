@@ -1,0 +1,98 @@
+{
+  "navbar": {
+    "home": "Home",
+    "explore": "Explore",
+    "categories": "Categories",
+    "community": "KNOWHUB",
+    "login": "Log in",
+    "register": "Sign up",
+    "profile": "Profile",
+    "admin": "Admin panel",
+    "logout": "Log out",
+    "search": "Search",
+    "language": "Select language",
+    "theme": "Display mode",
+    "ai": "CLARIMENS AI",
+    "creator": "Project creator"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "refresh": "Refresh",
+    "back": "Go back",
+    "search": "Search",
+    "all": "All",
+    "close": "Close",
+    "yes": "Yes",
+    "no": "No",
+    "retry": "Try again"
+  },
+  "home": {
+    "badge": "Next-generation knowledge platform",
+    "description": "Make complex knowledge simple. Discover new worlds, broaden your mind, and experience the power of learning.",
+    "startExploring": "Start exploring",
+    "features": {
+      "library": {
+        "title": "Knowledge library",
+        "description": "Discover new knowledge."
+      },
+      "explanations": {
+        "title": "Simple explanations",
+        "description": "Understand complex topics with ease."
+      },
+      "community": {
+        "title": "Collective knowledge",
+        "description": "Ask, share, and learn together."
+      },
+      "discovery": {
+        "title": "World of discovery",
+        "description": "Gain a new perspective on the world."
+      }
+    }
+  },
+  "explore": {
+    "badge": "Knowledge Library",
+    "title": "Explore",
+    "description": "Discover new knowledge and interesting topics. Learn complex concepts in a simple and understandable way.",
+    "searchPlaceholder": "Search articles...",
+    "searchLabel": "Search articles",
+    "categoryLabel": "Select a category",
+    "categoriesLoading": "Loading categories...",
+    "allCategories": "All categories",
+    "categoriesError": "Unable to load categories.",
+    "articlesLoading": "Loading articles...",
+    "articlesError": "Unable to load articles.",
+    "retry": "Try again",
+    "articleCount": "{{filtered}} / {{total}} articles",
+    "noArticles": "No articles found",
+    "emptyCategory": "There are no articles in this category yet.",
+    "noSearchResults": "Try searching with a different keyword or category.",
+    "clearFilters": "Clear filters",
+    "readArticle": "Read article"
+  },
+  "articleDetail": {
+    "backToArticles": "Back to articles",
+    "loading": "Loading article...",
+    "errorTitle": "Unable to display the article",
+    "errorDescription": "The article may not exist, or a connection problem may have occurred.",
+    "retry": "Try again",
+    "backToOtherArticles": "Back to other articles"
+  },
+  "categories": {
+    "badge": "Knowledge library",
+    "title": "Knowledge",
+    "titleHighlight": "categories",
+    "description": "Choose a field of knowledge that interests you, learn new concepts, and discover the world more clearly.",
+    "loading": "Loading categories...",
+    "errorTitle": "Unable to load data",
+    "errorDescription": "Please try again.",
+    "empty": "No categories have been added yet.",
+    "categoryCount": "Knowledge categories: {{total}}",
+    "defaultDescription": "Learn more about this field of knowledge.",
+    "knowledgeArea": "Field of knowledge"
+  }
+}

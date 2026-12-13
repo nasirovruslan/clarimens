@@ -30,3 +30,5 @@ Thumbs.db
 # Database backups
 *.dump
 *.backup
+/CLARIMENS_PROGRESS.md
+/image.png

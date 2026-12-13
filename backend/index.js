@@ -1,9 +1,13 @@
-
 const express = require('express')
 const cors = require('cors')
 require('dotenv').config()
 
 const authRoutes = require('./routes/auth')
+const adminRoutes = require('./routes/admin')
+const categoriesRoutes = require('./routes/categories')
+const articlesRoutes = require('./routes/articles')
+const questionsRoutes = require('./routes/questions')
+const answersRoutes = require('./routes/answers')
 
 const app = express()
 const PORT = process.env.PORT || 5000
@@ -31,6 +35,21 @@ app.get('/api/health', (req, res) => {
 
 // Authentication routes
 app.use('/api/auth', authRoutes)
+
+// Admin routes
+app.use('/api/admin', adminRoutes)
+
+// Categories routes
+app.use('/api/categories', categoriesRoutes)
+
+// Articles routes
+app.use('/api/articles', articlesRoutes)
+
+// Questions routes
+app.use('/api/questions', questionsRoutes)
+
+// Answers routes
+app.use('/api/answers', answersRoutes)
 
 // Server
 app.listen(PORT, () => {
