@@ -1059,15 +1059,17 @@ function AdminCategories() {
 
                     {/* DİLƏ UYĞUN AÇIQLAMA */}
 
-                    <td className="max-w-xs break-words px-6 py-5 text-sm text-slate-400">
+                    <td className="max-w-xs px-6 py-5 text-sm text-slate-400">
 
-                      {localizedText(
-                        category.description,
-                        category.description_en,
-                        category.description_ru
-                      ) || '—'}
+  <div className="line-clamp-3 break-words">
+    {localizedText(
+      category.description,
+      category.description_en,
+      category.description_ru
+    ) || '—'}
+  </div>
 
-                    </td>
+</td>
 
                     {/* ƏMƏLİYYATLAR */}
 
