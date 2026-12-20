@@ -990,3 +990,17 @@ header a[href="/admin"] svg {
     color: #FFFF00 !important;
 }
 
+
+/* Final admin button design */
+header a[href="/admin"],
+header a[href="/admin"]:hover,
+header a[href="/admin"]:active,
+header a[href="/admin"]:focus {
+    color: #FFD700 !important;
+    background-color: #1C432D !important;
+    border: 1px solid #52845A !important;
+}
+
+header a[href="/admin"] svg {
+    color: #FFD700 !important;
+}
