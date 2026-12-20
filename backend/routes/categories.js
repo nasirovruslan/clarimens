@@ -1,4 +1,4 @@
-const express = require('express')
+﻿const express = require('express')
 const pool = require('../db')
 
 const {
@@ -273,7 +273,7 @@ router.delete('/:id', authenticate, requireAdmin, async (req, res) => {
   } catch (error) {
     console.error('Delete category error:', error.code || error.name)
 
-    if (error.code === '23503') {
+    if (error.code === '23503' || error.code === '23001') {
       return res.status(409).json({
         success: false,
         message: 'Kateqoriyaya bağlı məlumatlar mövcuddur.',
