@@ -976,3 +976,16 @@ header nav a[aria-current="page"] {
   text-shadow: none !important;
 }
 
+
+/* Admin button fixed colors */
+header a[href="/admin"],
+header a[href="/admin"]:hover,
+header a[href="/admin"]:active,
+header a[href="/admin"]:focus {
+    color: #FFFF00 !important;
+    background-color: #C9FF80 !important;
+}
+
+header a[href="/admin"] svg {
+    color: #FFFF00 !important;
+}
