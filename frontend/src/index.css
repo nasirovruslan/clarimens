@@ -1,18 +1,18 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 /* CLARIMENS — ÜMUMİ RƏNG SİSTEMİ */
 
 .clarimens-app {
-  --cl-bg: #cceab3;
-  --cl-surface: #e5f3d6;
-  --cl-panel: #b9dca0;
-  --cl-border: #a3c58b;
+  --cl-bg: #90ee90;
+  --cl-surface: #f2f9ec;
+  --cl-panel: #cde4bd;
+  --cl-border: #b5cfa5;
   --cl-text: #142419;
   --cl-muted: #36513b;
   --cl-primary: #23452a;
   --cl-accent: #236e3b;
   --cl-button-text: #ffffff;
-  --cl-nav: #cceab3;
+  --cl-nav: #245638;
   --cl-red: #dc2626;
 
   min-height: 100vh;
@@ -24,55 +24,70 @@
     color 0.5s ease;
 }
 
-/* 8 FON VARİANTI */
+/* 1. AÇIQ YAŞIL */
+
+.clarimens-app[data-clarimens-theme="green"] {
+  --cl-bg: #90ee90;
+  --cl-surface: #f2f9ec;
+  --cl-panel: #cde4bd;
+  --cl-border: #b5cfa5;
+}
+
+/* 2. NANƏ */
 
 .clarimens-app[data-clarimens-theme="mint"] {
   --cl-bg: #c9eee1;
   --cl-surface: #e5f8f1;
   --cl-panel: #addecb;
   --cl-border: #96c9b4;
-  --cl-nav: #c9eee1;
 }
 
+/* 3. SARI */
+
 .clarimens-app[data-clarimens-theme="olive"] {
-  --cl-bg: #dce7b7;
-  --cl-surface: #eff3d9;
-  --cl-panel: #c7d39c;
-  --cl-border: #acbb82;
-  --cl-nav: #dce7b7;
+  --cl-bg: #ffff00;
+  --cl-surface: #ffffcc;
+  --cl-panel: #ffeb66;
+  --cl-border: #c7b800;
 }
+
+/* 4. SƏMA */
 
 .clarimens-app[data-clarimens-theme="blue"] {
   --cl-bg: #d2e9f6;
   --cl-surface: #eaf5fc;
   --cl-panel: #b6d6e9;
   --cl-border: #9bbdce;
-  --cl-nav: #d2e9f6;
 }
+
+/* 5. LAVANDA */
 
 .clarimens-app[data-clarimens-theme="lavender"] {
-  --cl-bg: #e5dff5;
-  --cl-surface: #f5f0fd;
-  --cl-panel: #d5c8ea;
-  --cl-border: #b9accf;
-  --cl-nav: #e5dff5;
+  --cl-bg: #e6e0f6;
+  --cl-surface: #f6f2fd;
+  --cl-panel: #d8cdee;
+  --cl-border: #bcb0d4;
 }
 
+/* 6. BEJ */
+
 .clarimens-app[data-clarimens-theme="beige"] {
-  --cl-bg: #f0e6d0;
-  --cl-surface: #faf4e7;
-  --cl-panel: #e3d4b7;
-  --cl-border: #cbbd9e;
-  --cl-nav: #f0e6d0;
+  --cl-bg: #f3e6d6;
+  --cl-surface: #fcf7ef;
+  --cl-panel: #e7d6bf;
+  --cl-border: #cdbba4;
 }
+
+/* 7. BOZ */
 
 .clarimens-app[data-clarimens-theme="gray"] {
   --cl-bg: #e8edeb;
   --cl-surface: #f8faf9;
   --cl-panel: #d4ded9;
   --cl-border: #b1c1b8;
-  --cl-nav: #e8edeb;
 }
+
+/* 8. TÜND YAŞIL */
 
 .clarimens-app[data-clarimens-theme="dark"] {
   --cl-bg: #172a23;
@@ -84,15 +99,100 @@
   --cl-primary: #cceab3;
   --cl-accent: #a4e5aa;
   --cl-button-text: #142419;
-  --cl-nav: #cceab3;
   --cl-red: #ff8181;
+}
+
+/* 9. QIRMIZI */
+
+.clarimens-app[data-clarimens-theme="red"] {
+  --cl-bg: #ff0000;
+  --cl-surface: #ffe5e5;
+  --cl-panel: #ffb3b3;
+  --cl-border: #cc0000;
+  --cl-text: #190000;
+  --cl-muted: #280000;
+  --cl-primary: #8b3030;
+  --cl-accent: #a52d2d;
+  --cl-button-text: #ffffff;
+}
+
+/* 10. NARINCI */
+
+.clarimens-app[data-clarimens-theme="orange"] {
+  --cl-bg: #fff1e0;
+  --cl-surface: #fff9f2;
+  --cl-panel: #f5d8b5;
+  --cl-border: #ddb98e;
+  --cl-text: #422a16;
+  --cl-muted: #795638;
+  --cl-primary: #914b16;
+  --cl-accent: #a65316;
+  --cl-button-text: #ffffff;
+}
+
+/* 11. QƏHVƏYİ */
+
+.clarimens-app[data-clarimens-theme="brown"] {
+  --cl-bg: #e8d7c6;
+  --cl-surface: #f5ebe1;
+  --cl-panel: #d5bda5;
+  --cl-border: #b99c80;
+  --cl-text: #35251c;
+  --cl-muted: #705340;
+  --cl-primary: #65432e;
+  --cl-accent: #805234;
+  --cl-button-text: #ffffff;
+}
+
+/* 12. AĞ */
+
+.clarimens-app[data-clarimens-theme="white"] {
+  --cl-bg: #FFFFFF;
+  --cl-surface: #f8faf9;
+  --cl-panel: #edf2ee;
+  --cl-border: #d2ddd5;
+  --cl-text: #17251c;
+  --cl-muted: #526458;
+  --cl-primary: #245638;
+  --cl-accent: #236e3b;
+  --cl-button-text: #ffffff;
+}
+
+/* 13. QARA */
+
+.clarimens-app[data-clarimens-theme="black"] {
+  --cl-bg: #0b0f14;
+  --cl-surface: #151b23;
+  --cl-panel: #202a35;
+  --cl-border: #394654;
+  --cl-text: #f4f7fa;
+  --cl-muted: #b0bdca;
+  --cl-primary: #c9ff80;
+  --cl-accent: #a7e77b;
+  --cl-button-text: #101710;
+  --cl-red: #ff8181;
+}
+
+/* 14. TÜND GÖY */
+
+.clarimens-app[data-clarimens-theme="navy"] {
+  --cl-bg: #142b65;
+  --cl-surface: #1e3878;
+  --cl-panel: #29488e;
+  --cl-border: #526eaa;
+  --cl-text: #f5f8ff;
+  --cl-muted: #c1d0ef;
+  --cl-primary: #b9d5ff;
+  --cl-accent: #b5d5ff;
+  --cl-button-text: #142b65;
+  --cl-red: #ff9b9b;
 }
 
 /* NAVBAR */
 
 .clarimens-app > header,
 .clarimens-app > nav {
-  background: var(--cl-nav) !important;
+  background: #245638 !important;
   border-color: var(--cl-border) !important;
 }
 
@@ -230,8 +330,11 @@
   right: 0;
   bottom: 70px;
 
-  width: min(330px, calc(100vw - 48px));
-  padding: 18px;
+  width: min(370px, calc(100vw - 40px));
+  max-height: min(520px, calc(100dvh - 120px));
+  overflow-y: auto;
+
+  padding: 20px;
 
   background: var(--cl-surface);
   color: var(--cl-text);
@@ -249,7 +352,7 @@
   justify-content: space-between;
   align-items: center;
 
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .clarimens-theme-header button {
@@ -258,8 +361,8 @@
 
 .clarimens-theme-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 10px;
 }
 
 .clarimens-theme-option {
@@ -268,7 +371,11 @@
   align-items: center;
   gap: 7px;
 
+  min-width: 0;
+
   font-size: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 
@@ -277,8 +384,8 @@
   align-items: center;
   justify-content: center;
 
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
 
   border: 1px solid var(--cl-border);
   border-radius: 50%;
@@ -294,6 +401,14 @@
 .clarimens-theme-color {
   outline: 2px solid var(--cl-accent);
   outline-offset: 3px;
+}
+
+.clarimens-theme-option:focus-visible,
+.clarimens-theme-trigger:focus-visible,
+.clarimens-theme-header button:focus-visible {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 4px;
+  border-radius: 8px;
 }
 
 /* ANA SƏHİFƏ */
@@ -760,6 +875,23 @@
     right: 15px;
     bottom: 15px;
   }
+
+  .clarimens-theme-panel {
+    padding: 15px;
+  }
+
+  .clarimens-theme-grid {
+    gap: 14px 7px;
+  }
+
+  .clarimens-theme-color {
+    width: 38px;
+    height: 38px;
+  }
+
+  .clarimens-theme-option {
+    font-size: 11px;
+  }
 }
 
 /* HƏRƏKƏTƏ HƏSSAS İSTİFADƏÇİLƏR */
@@ -774,3 +906,73 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+
+
+/* Palitra duymesinin aktiv tema rengi */
+.clarimens-theme-trigger {
+  background: var(--cl-bg) !important;
+  color: var(--cl-text) !important;
+  border-color: var(--cl-border) !important;
+}
+
+.clarimens-theme-trigger svg {
+  color: inherit !important;
+}
+
+[data-clarimens-theme="red"] .clarimens-theme-trigger,
+[data-clarimens-theme="dark"] .clarimens-theme-trigger,
+[data-clarimens-theme="black"] .clarimens-theme-trigger,
+[data-clarimens-theme="navy"] .clarimens-theme-trigger {
+  color: #ffffff !important;
+}
+
+
+/* Saf ag tema */
+[data-clarimens-theme="white"] {
+  --cl-bg: #FFFFFF !important;
+  --cl-surface: #FFFFFF !important;
+  --cl-panel: #FFFFFF !important;
+  background: #FFFFFF !important;
+}
+
+[data-clarimens-theme="white"] .clarimens-theme-trigger {
+  background: #FFFFFF !important;
+}
+
+
+/* Header menu rengleri */
+header nav a {
+  color: #FFFFFF !important;
+  transition: color 0.25s ease;
+}
+
+header nav a:hover,
+header nav a:active,
+header nav a.active,
+header nav a[aria-current="page"] {
+  color: #C9FF80 !important;
+}
+
+
+header nav a {
+  color: #FFFFFF !important;
+}
+
+header nav a:hover,
+header nav a:active,
+header nav a.active,
+header nav a[aria-current="page"] {
+  color: #FFD700 !important;
+}
+
+
+header nav a:hover,
+header nav a:active,
+header nav a.active,
+header nav a[aria-current="page"] {
+  color: #FFFF00 !important;
+  text-shadow: none !important;
+}
+

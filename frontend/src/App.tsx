@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { motion, MotionConfig } from 'motion/react'
 import { useTranslation } from 'react-i18next'
@@ -23,59 +23,101 @@ import Creator from './pages/Creator'
 const themes = [
   {
     id: 'green',
-    color: '#cceab3',
+    color: '#90EE90',
     az: 'Açıq yaşıl',
     en: 'Light green',
     ru: 'Светло-зелёный',
   },
   {
     id: 'mint',
-    color: '#c9eee1',
+    color: '#C9EEE1',
     az: 'Nanə',
     en: 'Mint',
     ru: 'Мятный',
   },
   {
     id: 'olive',
-    color: '#dce7b7',
-    az: 'Zeytun',
-    en: 'Olive',
-    ru: 'Оливковый',
+    color: '#FFFF00',
+    az: 'Sarı',
+    en: 'Yellow',
+    ru: 'Жёлтый',
   },
   {
     id: 'blue',
-    color: '#d2e9f6',
+    color: '#D2E9F6',
     az: 'Səma',
     en: 'Sky',
     ru: 'Небесный',
   },
   {
     id: 'lavender',
-    color: '#e5dff5',
+    color: '#E6E0F6',
     az: 'Lavanda',
     en: 'Lavender',
     ru: 'Лавандовый',
   },
   {
     id: 'beige',
-    color: '#f0e6d0',
+    color: '#F3E6D6',
     az: 'Bej',
     en: 'Beige',
     ru: 'Бежевый',
   },
   {
     id: 'gray',
-    color: '#e8edeb',
+    color: '#E8EDEB',
     az: 'Boz',
     en: 'Gray',
     ru: 'Серый',
   },
   {
     id: 'dark',
-    color: '#172a23',
+    color: '#172A23',
     az: 'Tünd yaşıl',
     en: 'Dark green',
     ru: 'Тёмно-зелёный',
+  },
+  {
+    id: 'red',
+    color: '#FF0000',
+    az: 'Qırmızı',
+    en: 'Red',
+    ru: 'Красный',
+  },
+  {
+    id: 'orange',
+    color: '#FFF1E0',
+    az: 'Narıncı',
+    en: 'Orange',
+    ru: 'Оранжевый',
+  },
+  {
+    id: 'brown',
+    color: '#E8D7C6',
+    az: 'Qəhvəyi',
+    en: 'Brown',
+    ru: 'Коричневый',
+  },
+  {
+    id: 'white',
+    color: '#FFFFFF',
+    az: 'Ağ',
+    en: 'White',
+    ru: 'Белый',
+  },
+  {
+    id: 'black',
+    color: '#0B0F14',
+    az: 'Qara',
+    en: 'Black',
+    ru: 'Чёрный',
+  },
+  {
+    id: 'navy',
+    color: '#142B65',
+    az: 'Tünd göy',
+    en: 'Dark blue',
+    ru: 'Тёмно-синий',
   },
 ] as const
 
@@ -121,6 +163,13 @@ function App() {
         ? 'Choose theme'
         : 'Fon seçimi'
 
+  const closeTitle =
+    language === 'ru'
+      ? 'Закрыть'
+      : language === 'en'
+        ? 'Close'
+        : 'Bağla'
+
   const isHome = location.pathname === '/'
 
   const isAuthPage =
@@ -153,8 +202,6 @@ function App() {
         <AuthInitializer />
 
         <Navbar />
-
-        {/* Bütün səhifələrdə animasiyalı keçid */}
 
         <motion.div
           key={location.pathname}
@@ -252,7 +299,7 @@ function App() {
 
         </motion.div>
 
-        {/* 8 fon seçimi */}
+        {/* 14 fon seçimi */}
 
         <div
           className="clarimens-theme-picker"
@@ -265,6 +312,7 @@ function App() {
 
           {themeOpen && (
             <motion.div
+              id="clarimens-theme-panel"
               className="clarimens-theme-panel"
               initial={{
                 opacity: 0,
@@ -288,7 +336,7 @@ function App() {
                 <button
                   type="button"
                   onClick={() => setThemeOpen(false)}
-                  aria-label="Close"
+                  aria-label={closeTitle}
                 >
                   <X size={20} />
                 </button>
@@ -323,7 +371,7 @@ function App() {
                         <Check
                           size={20}
                           color={
-                            item.id === 'dark'
+                            ['dark', 'black', 'navy', 'red'].includes(item.id)
                               ? '#ffffff'
                               : '#21452c'
                           }
@@ -339,6 +387,7 @@ function App() {
                 ))}
 
               </div>
+
             </motion.div>
           )}
 
@@ -346,10 +395,16 @@ function App() {
             type="button"
             className="clarimens-theme-trigger"
             aria-expanded={themeOpen}
+            aria-controls={
+              themeOpen
+                ? 'clarimens-theme-panel'
+                : undefined
+            }
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => {
-              setThemeOpen((value) => !value)
+              setTheme(themes[(themes.findIndex((item) => item.id === theme) + 1) % themes.length].id)
+              setThemeOpen(false)
             }}
           >
 
@@ -359,6 +414,10 @@ function App() {
 
             <span
               className="clarimens-theme-indicator"
+              onClick={(event) => {
+                event.stopPropagation()
+                setThemeOpen((value) => !value)
+              }}
               style={{
                 backgroundColor: themes.find(
                   (item) => item.id === theme
@@ -377,3 +436,5 @@ function App() {
 }
 
 export default App
+
+

@@ -64,15 +64,13 @@ function LanguageSwitcher() {
         }
       }}
     >
-
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-label={t('navbar.language')}
         aria-expanded={isOpen}
-        className="flex items-center gap-2 rounded-lg border border-[#a3c58b] bg-[#e5f3d6] px-3 py-2 font-semibold text-[#23452a] hover:bg-[#b2d993]"
+        className="flex items-center gap-2 rounded-lg border border-[#52845A] bg-[#1C432D] px-3 py-2 font-semibold text-[#C9FF80] hover:bg-[#356B45]"
       >
-
         <Globe size={19} />
 
         <span>{activeLanguage.label}</span>
@@ -81,12 +79,10 @@ function LanguageSwitcher() {
           size={16}
           className={isOpen ? 'rotate-180' : ''}
         />
-
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full z-50 mt-3 w-52 rounded-xl border border-[#a3c58b] bg-[#e5f3d6] p-2 shadow-xl">
-
+        <div className="absolute right-0 top-full z-50 mt-3 w-52 rounded-xl border border-[#52845A] bg-[#1C432D] p-2 shadow-xl">
           {languages.map((language) => (
             <button
               key={language.code}
@@ -100,23 +96,19 @@ function LanguageSwitcher() {
               }}
               className={`flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-sm ${
                 activeLanguage.code === language.code
-                  ? 'bg-[#b2d993] font-bold text-[#23452a]'
-                  : 'text-[#36513b] hover:bg-[#cceab3]'
+                  ? 'bg-[#356B45] font-bold text-[#C9FF80]'
+                  : 'text-[#D9FFAA] hover:bg-[#245638]'
               }`}
             >
-
               {language.name}
 
               {activeLanguage.code === language.code && (
                 <Check size={17} />
               )}
-
             </button>
           ))}
-
         </div>
       )}
-
     </div>
   )
 }
@@ -164,23 +156,22 @@ function Navbar() {
   }
 
   const solidButton =
-    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#23452a] px-4 py-3 text-sm font-semibold text-white hover:bg-[#142419]'
+    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#C9FF80] px-4 py-3 text-sm font-semibold text-[#183A25] hover:bg-[#E6FFC7]'
 
   const outlineButton =
-    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[#a3c58b] bg-[#e5f3d6] px-3 py-3 text-sm font-semibold text-[#23452a] hover:bg-[#b2d993]'
+    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[#52845A] bg-[#1C432D] px-3 py-3 text-sm font-semibold text-[#C9FF80] hover:bg-[#356B45]'
 
   const logoutButton =
-    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-red-700/25 px-3 py-3 text-sm font-semibold text-red-700 hover:bg-red-700/10'
+    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-red-300/40 px-3 py-3 text-sm font-semibold text-red-200 hover:bg-red-400/15'
 
   return (
     <header
       style={{
-        backgroundColor: '#cceab3',
-        color: '#142419',
+        backgroundColor: '#245638',
+        color: '#E6FFC7',
       }}
-      className="sticky top-0 z-50 border-b border-[#a3c58b]"
+      className="sticky top-0 z-50 border-b border-[#52845A]"
     >
-
       <nav className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-4 lg:px-8">
 
         {/* LOQO */}
@@ -190,7 +181,6 @@ function Navbar() {
           onClick={() => setMenuOpen(false)}
           className="flex shrink-0 items-center gap-3"
         >
-
           {!logoError ? (
             <img
               src="/brain-transparent.png"
@@ -207,17 +197,15 @@ function Navbar() {
 
           <span
             translate="no"
-            className="text-xl font-black tracking-wider text-[#23452a]"
+            className="text-xl font-black tracking-wider text-[#C9FF80]"
           >
             CLARIMENS
           </span>
-
         </Link>
 
         {/* ƏSAS MENYU */}
 
         <div className="hidden items-center gap-5 2xl:flex">
-
           {navLinks.map((link) => (
             <NavLink
               key={link.href}
@@ -226,12 +214,11 @@ function Navbar() {
               className={({ isActive }) =>
                 `whitespace-nowrap border-b-2 py-2 text-sm ${
                   isActive
-                    ? 'border-[#23452a] font-bold text-[#23452a]'
-                    : 'border-transparent font-medium text-[#36513b] hover:border-[#a3c58b] hover:text-[#142419]'
+                    ? 'border-[#C9FF80] font-bold text-[#C9FF80]'
+                    : 'border-transparent font-medium text-[#D9FFAA] hover:border-[#52845A] hover:text-[#E6FFC7]'
                 }`
               }
             >
-
               <span
                 translate={
                   link.href === '/community'
@@ -239,16 +226,12 @@ function Navbar() {
                     : 'yes'
                 }
               >
-
                 {link.href === '/creator'
                   ? creatorLabel
                   : t(link.title)}
-
               </span>
-
             </NavLink>
           ))}
-
         </div>
 
         {/* SAĞ TƏRƏFDƏKİ DÜYMƏLƏR */}
@@ -262,26 +245,23 @@ function Navbar() {
             aria-label={t('navbar.search')}
             title={t('navbar.search')}
             onClick={() => navigate('/explore')}
-            className="rounded-lg p-3 text-[#23452a] hover:bg-[#b2d993]"
+            className="rounded-lg p-3 text-[#C9FF80] hover:bg-[#356B45]"
           >
             <Search size={22} />
           </button>
 
           {isAuthenticated && user ? (
             <>
-
               <Link
                 to="/profile"
                 title={t('navbar.profile')}
                 className={outlineButton}
               >
-
                 <User size={18} />
 
                 <span className="max-w-24 truncate">
                   {user.name}
                 </span>
-
               </Link>
 
               {user.role === 'admin' && (
@@ -289,11 +269,9 @@ function Navbar() {
                   to="/admin"
                   className={solidButton}
                 >
-
                   <ShieldCheck size={19} />
 
                   {t('navbar.admin')}
-
                 </Link>
               )}
 
@@ -302,42 +280,32 @@ function Navbar() {
                 onClick={handleLogout}
                 className={logoutButton}
               >
-
                 <LogOut size={18} />
 
                 {t('navbar.logout')}
-
               </button>
-
             </>
           ) : (
             <>
-
               <Link
                 to="/login"
                 className={outlineButton}
               >
-
                 <LogIn size={18} />
 
                 {t('navbar.login')}
-
               </Link>
 
               <Link
                 to="/register"
                 className={solidButton}
               >
-
                 <UserPlus size={18} />
 
                 {t('navbar.register')}
-
               </Link>
-
             </>
           )}
-
         </div>
 
         {/* MOBİL MENYU DÜYMƏSİ */}
@@ -353,34 +321,29 @@ function Navbar() {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={mobileMenuLabel}
             aria-expanded={menuOpen}
-            className="rounded-lg p-2 text-[#23452a] hover:bg-[#b2d993]"
+            className="rounded-lg p-2 text-[#C9FF80] hover:bg-[#356B45]"
           >
-
             {menuOpen
               ? <X size={28} />
               : <Menu size={28} />}
-
           </button>
-
         </div>
-
       </nav>
 
       {/* MOBİL MENYU */}
 
       {menuOpen && (
-        <div className="max-h-[80vh] overflow-y-auto border-t border-[#a3c58b] bg-[#e5f3d6] px-6 py-5 2xl:hidden">
+        <div className="max-h-[80vh] overflow-y-auto border-t border-[#52845A] bg-[#1C432D] px-6 py-5 2xl:hidden">
 
           <div className="flex flex-col gap-3">
 
-            <div className="flex items-center justify-between gap-3 rounded-xl bg-[#cceab3] p-3">
+            <div className="flex items-center justify-between gap-3 rounded-xl bg-[#245638] p-3">
 
-              <span className="text-sm font-semibold text-[#23452a]">
+              <span className="text-sm font-semibold text-[#C9FF80]">
                 {t('navbar.language')}
               </span>
 
               <LanguageSwitcher />
-
             </div>
 
             {navLinks.map((link) => (
@@ -392,22 +355,19 @@ function Navbar() {
                 className={({ isActive }) =>
                   `rounded-lg p-3 ${
                     isActive
-                      ? 'bg-[#b2d993] font-bold text-[#23452a]'
-                      : 'text-[#36513b] hover:bg-[#cceab3]'
+                      ? 'bg-[#356B45] font-bold text-[#C9FF80]'
+                      : 'text-[#D9FFAA] hover:bg-[#245638]'
                   }`
                 }
               >
-
                 {link.href === '/creator'
                   ? creatorLabel
                   : t(link.title)}
-
               </NavLink>
             ))}
 
             {isAuthenticated && user ? (
               <>
-
                 <Link
                   to="/profile"
                   onClick={() => setMenuOpen(false)}
@@ -424,11 +384,9 @@ function Navbar() {
                     onClick={() => setMenuOpen(false)}
                     className={solidButton}
                   >
-
                     <ShieldCheck size={19} />
 
                     {t('navbar.admin')}
-
                   </Link>
                 )}
 
@@ -437,17 +395,13 @@ function Navbar() {
                   onClick={handleLogout}
                   className={logoutButton}
                 >
-
                   <LogOut size={18} />
 
                   {t('navbar.logout')}
-
                 </button>
-
               </>
             ) : (
               <>
-
                 <Link
                   to="/login"
                   onClick={() => setMenuOpen(false)}
@@ -467,15 +421,11 @@ function Navbar() {
 
                   {t('navbar.register')}
                 </Link>
-
               </>
             )}
-
           </div>
-
         </div>
       )}
-
     </header>
   )
 }
