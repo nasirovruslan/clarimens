@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -8,11 +8,12 @@ import {
   Pencil,
   Trash2,
   RefreshCw,
-  LoaderCircle,
-  AlertCircle,
-  CheckCircle2,
   X,
+  CheckCircle2,
+  Loader2,
 } from 'lucide-react'
+
+import ConfirmDelete from './ConfirmDelete'
 
 import {
   useGetCategoriesQuery,
@@ -23,275 +24,88 @@ import {
 
 import type { Category } from '../services/api'
 
-// ==========================================
-// ÜÇDİLLİ TƏRCÜMƏLƏR
-// ==========================================
-
-const categoryTranslations = {
+const translations = {
   az: {
     title: 'Kateqoriyaların idarə olunması',
-    subtitle: 'Bilik kateqoriyalarını üç dildə yarat, yenilə və sil.',
-    refresh: 'Yenilə',
-
-    editCategory: 'Kateqoriyanı redaktə et',
-    newCategory: 'Yeni kateqoriya yarat',
-
-    name: 'Kateqoriyanın adı',
-    namePlaceholder: 'Məsələn: Riyaziyyat',
-
-    slug: 'Slug — URL adı',
-    slugPlaceholder: 'riyaziyyat',
-
-    description: 'Kateqoriyanın açıqlaması',
-    descriptionPlaceholder: 'Kateqoriya haqqında qısa məlumat...',
-
-    azerbaijani: 'Azərbaycan dili',
-    english: 'İngilis dili',
-    russian: 'Rus dili',
-
-    translationHint:
-      'Tərcümə sahələri boş saxlanılarsa, Azərbaycan dilindəki məlumat göstəriləcək.',
-
-    saving: 'Saxlanılır...',
-    saveChanges: 'Dəyişiklikləri saxla',
-    create: 'Kateqoriya yarat',
-    cancel: 'Ləğv et',
-
-    loading: 'Kateqoriyalar yüklənir...',
-    loadError: 'Kateqoriyalar yüklənərkən xəta baş verdi.',
-
-    id: 'ID',
-    category: 'Kateqoriya',
-    slugColumn: 'Slug',
-    descriptionColumn: 'Açıqlama',
-    actions: 'Əməliyyatlar',
-
-    empty: 'Hələ kateqoriya əlavə edilməyib.',
-
+    subtitle: 'Kateqoriyaları yarat, redaktə et və sil.',
+    create: 'Yeni kateqoriya yarat',
     edit: 'Redaktə et',
-    deleting: 'Silinir...',
     delete: 'Sil',
-
+    refresh: 'Yenilə',
+    name: 'Kateqoriyanın adı',
+    slug: 'Slug — URL adı',
+    description: 'Açıqlama',
+    actions: 'Əməliyyatlar',
+    save: 'Yadda saxla',
+    saving: 'Saxlanılır...',
+    cancel: 'Ləğv et',
+    created: 'Kateqoriya uğurla yaradıldı.',
+    updated: 'Kateqoriya uğurla yeniləndi.',
+    deleted: 'Kateqoriya uğurla silindi.',
+    error: 'Əməliyyat zamanı xəta baş verdi.',
+    blocked: 'Bu kateqoriyaya bağlı məlumatlar mövcuddur.',
+    invalidSlug: 'Slug yalnız kiçik latın hərfləri, rəqəm və defisdən ibarət ola bilər.',
+    required: 'Azərbaycan dilində adı və slug yazın.',
+    loading: 'Kateqoriyalar yüklənir...',
+    empty: 'Kateqoriya tapılmadı.',
     total: 'Ümumi kateqoriya sayı',
-
-    requiredFields:
-      'Azərbaycan dilində kateqoriya adı və slug mütləq yazılmalıdır.',
-
-    invalidSlug:
-      'Slug yalnız kiçik latın hərfləri, rəqəmlər və defislərdən ibarət olmalıdır.',
-
-    createSuccess: 'Kateqoriya uğurla yaradıldı.',
-    updateSuccess: 'Kateqoriya uğurla yeniləndi.',
-    deleteSuccess: 'Kateqoriya uğurla silindi.',
-
-    saveError: 'Kateqoriya saxlanılarkən xəta baş verdi.',
-    deleteError: 'Kateqoriya silinərkən xəta baş verdi.',
-
-    confirmDelete: (name: string) =>
-      `"${name}" kateqoriyasını silmək istəyirsiniz?\n\nDiqqət! Bu əməliyyat geri qaytarıla bilməz.`,
+    more: 'Ətraflı oxu',
   },
 
   en: {
     title: 'Category management',
-    subtitle: 'Create, update and delete knowledge categories in three languages.',
-    refresh: 'Refresh',
-
-    editCategory: 'Edit category',
-    newCategory: 'Create a new category',
-
-    name: 'Category name',
-    namePlaceholder: 'For example: Mathematics',
-
-    slug: 'Slug — URL name',
-    slugPlaceholder: 'mathematics',
-
-    description: 'Category description',
-    descriptionPlaceholder: 'A short description of the category...',
-
-    azerbaijani: 'Azerbaijani',
-    english: 'English',
-    russian: 'Russian',
-
-    translationHint:
-      'If translation fields are empty, the original Azerbaijani content will be displayed.',
-
-    saving: 'Saving...',
-    saveChanges: 'Save changes',
-    create: 'Create category',
-    cancel: 'Cancel',
-
-    loading: 'Loading categories...',
-    loadError: 'An error occurred while loading categories.',
-
-    id: 'ID',
-    category: 'Category',
-    slugColumn: 'Slug',
-    descriptionColumn: 'Description',
-    actions: 'Actions',
-
-    empty: 'No categories have been added yet.',
-
+    subtitle: 'Create, edit and delete categories.',
+    create: 'Create new category',
     edit: 'Edit',
-    deleting: 'Deleting...',
     delete: 'Delete',
-
+    refresh: 'Refresh',
+    name: 'Category name',
+    slug: 'Slug — URL name',
+    description: 'Description',
+    actions: 'Actions',
+    save: 'Save',
+    saving: 'Saving...',
+    cancel: 'Cancel',
+    created: 'Category created successfully.',
+    updated: 'Category updated successfully.',
+    deleted: 'Category deleted successfully.',
+    error: 'An error occurred.',
+    blocked: 'Related content exists in this category.',
+    invalidSlug: 'Use lowercase Latin letters, numbers and hyphens.',
+    required: 'Enter the Azerbaijani name and slug.',
+    loading: 'Loading categories...',
+    empty: 'No categories found.',
     total: 'Total categories',
-
-    requiredFields:
-      'The Azerbaijani category name and slug are required.',
-
-    invalidSlug:
-      'The slug must contain only lowercase Latin letters, numbers and hyphens.',
-
-    createSuccess: 'Category created successfully.',
-    updateSuccess: 'Category updated successfully.',
-    deleteSuccess: 'Category deleted successfully.',
-
-    saveError: 'An error occurred while saving the category.',
-    deleteError: 'An error occurred while deleting the category.',
-
-    confirmDelete: (name: string) =>
-      `Do you want to delete the "${name}" category?\n\nWarning! This action cannot be undone.`,
+    more: 'Read more',
   },
 
   ru: {
     title: 'Управление категориями',
-    subtitle: 'Создавайте, обновляйте и удаляйте категории знаний на трёх языках.',
-    refresh: 'Обновить',
-
-    editCategory: 'Редактировать категорию',
-    newCategory: 'Создать новую категорию',
-
-    name: 'Название категории',
-    namePlaceholder: 'Например: Математика',
-
-    slug: 'Slug — название URL',
-    slugPlaceholder: 'matematika',
-
-    description: 'Описание категории',
-    descriptionPlaceholder: 'Краткое описание категории...',
-
-    azerbaijani: 'Азербайджанский язык',
-    english: 'Английский язык',
-    russian: 'Русский язык',
-
-    translationHint:
-      'Если поля перевода не заполнены, будет отображаться оригинальный текст на азербайджанском языке.',
-
-    saving: 'Сохранение...',
-    saveChanges: 'Сохранить изменения',
+    subtitle: 'Создавайте, редактируйте и удаляйте категории.',
     create: 'Создать категорию',
-    cancel: 'Отмена',
-
-    loading: 'Загрузка категорий...',
-    loadError: 'Произошла ошибка при загрузке категорий.',
-
-    id: 'ID',
-    category: 'Категория',
-    slugColumn: 'Slug',
-    descriptionColumn: 'Описание',
-    actions: 'Действия',
-
-    empty: 'Категории пока не добавлены.',
-
     edit: 'Редактировать',
-    deleting: 'Удаление...',
     delete: 'Удалить',
-
+    refresh: 'Обновить',
+    name: 'Название категории',
+    slug: 'Slug — название URL',
+    description: 'Описание',
+    actions: 'Действия',
+    save: 'Сохранить',
+    saving: 'Сохранение...',
+    cancel: 'Отмена',
+    created: 'Категория успешно создана.',
+    updated: 'Категория успешно обновлена.',
+    deleted: 'Категория успешно удалена.',
+    error: 'Произошла ошибка.',
+    blocked: 'В категории есть связанные материалы.',
+    invalidSlug: 'Используйте латинские буквы, цифры и дефисы.',
+    required: 'Введите название на азербайджанском языке и slug.',
+    loading: 'Загрузка категорий...',
+    empty: 'Категории не найдены.',
     total: 'Всего категорий',
-
-    requiredFields:
-      'Название категории на азербайджанском языке и slug обязательны.',
-
-    invalidSlug:
-      'Slug должен содержать только строчные латинские буквы, цифры и дефисы.',
-
-    createSuccess: 'Категория успешно создана.',
-    updateSuccess: 'Категория успешно обновлена.',
-    deleteSuccess: 'Категория успешно удалена.',
-
-    saveError: 'Произошла ошибка при сохранении категории.',
-    deleteError: 'Произошла ошибка при удалении категории.',
-
-    confirmDelete: (name: string) =>
-      `Вы хотите удалить категорию «${name}»?\n\nВнимание! Это действие нельзя отменить.`,
+    more: 'Подробнее',
   },
 }
-
-type SuccessMessage =
-  | ''
-  | 'createSuccess'
-  | 'updateSuccess'
-  | 'deleteSuccess'
-
-type ErrorMessage =
-  | ''
-  | 'requiredFields'
-  | 'invalidSlug'
-  | 'saveError'
-  | 'deleteError'
-
-// ==========================================
-// SLUG YARADILMASI
-// ==========================================
-
-function generateSlug(value: string) {
-  const russianLetters: Record<string, string> = {
-    а: 'a',
-    б: 'b',
-    в: 'v',
-    г: 'g',
-    д: 'd',
-    е: 'e',
-    ё: 'yo',
-    ж: 'zh',
-    з: 'z',
-    и: 'i',
-    й: 'y',
-    к: 'k',
-    л: 'l',
-    м: 'm',
-    н: 'n',
-    о: 'o',
-    п: 'p',
-    р: 'r',
-    с: 's',
-    т: 't',
-    у: 'u',
-    ф: 'f',
-    х: 'kh',
-    ц: 'ts',
-    ч: 'ch',
-    ш: 'sh',
-    щ: 'shch',
-    ъ: '',
-    ы: 'y',
-    ь: '',
-    э: 'e',
-    ю: 'yu',
-    я: 'ya',
-  }
-
-  return value
-    .toLowerCase()
-    .replace(/ə/g, 'e')
-    .replace(/ı/g, 'i')
-    .replace(/ö/g, 'o')
-    .replace(/ü/g, 'u')
-    .replace(/ğ/g, 'g')
-    .replace(/ş/g, 's')
-    .replace(/ç/g, 'c')
-    .replace(
-      /[а-яё]/g,
-      (letter) => russianLetters[letter] ?? letter
-    )
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-}
-
-// ==========================================
-// FORMUN İLKİN VƏZİYYƏTİ
-// ==========================================
 
 const initialForm = {
   name: '',
@@ -303,15 +117,26 @@ const initialForm = {
   description_ru: '',
 }
 
-const inputClassName =
-  'w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 outline-none transition focus:border-emerald-400 disabled:opacity-50'
+const languages = ['az', 'en', 'ru'] as const
 
-const textareaClassName =
-  'w-full resize-y rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 outline-none transition focus:border-emerald-400 disabled:opacity-50'
+function generateSlug(value: string) {
+  return value
+    .toLocaleLowerCase('az')
+    .replace(/ə/g, 'e')
+    .replace(/ı/g, 'i')
+    .replace(/ö/g, 'o')
+    .replace(/ü/g, 'u')
+    .replace(/ğ/g, 'g')
+    .replace(/ş/g, 's')
+    .replace(/ç/g, 'c')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 120)
+    .replace(/-+$/g, '')
+}
 
-// ==========================================
-// ADMIN CATEGORIES COMPONENT
-// ==========================================
+const inputClass =
+  'w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-emerald-400'
 
 function AdminCategories() {
   const { i18n } = useTranslation()
@@ -320,7 +145,7 @@ function AdminCategories() {
     i18n.resolvedLanguage ||
     i18n.language ||
     'az'
-  ).split('-')[0].toLowerCase()
+  ).split('-')[0]
 
   const language =
     currentLanguage === 'en'
@@ -329,25 +154,26 @@ function AdminCategories() {
         ? 'ru'
         : 'az'
 
-  const text = categoryTranslations[language]
+  const text = translations[language]
 
   const [form, setForm] = useState(initialForm)
+  const [editingId, setEditingId] = useState<number | null>(null)
+  const [editorOpen, setEditorOpen] = useState(false)
 
-  const [editingId, setEditingId] =
+  const [formLanguage, setFormLanguage] =
+    useState<'az' | 'en' | 'ru'>('az')
+
+  const [pendingDelete, setPendingDelete] =
+    useState<Category | null>(null)
+
+  const [highlightedId, setHighlightedId] =
     useState<number | null>(null)
 
-  const [deletingId, setDeletingId] =
-    useState<number | null>(null)
+  const [returnSlug, setReturnSlug] = useState('')
+  const [success, setSuccess] = useState('')
+  const [error, setError] = useState('')
 
-  const [successMessage, setSuccessMessage] =
-    useState<SuccessMessage>('')
-
-  const [errorMessage, setErrorMessage] =
-    useState<ErrorMessage>('')
-
-  // ==========================================
-  // RTK QUERY
-  // ==========================================
+  const editorRef = useRef<HTMLDialogElement>(null)
 
   const {
     data,
@@ -367,783 +193,556 @@ function AdminCategories() {
     useDeleteCategoryMutation()
 
   const categories = data?.categories ?? []
+  const busy = creating || updating || deleting
 
-  const operationInProgress =
-    creating ||
-    updating ||
-    deleting ||
-    deletingId !== null
-
-  // ==========================================
-  // DİLƏ UYĞUN MƏLUMAT
-  // ==========================================
-
-  function localizedText(
-    az: string | null,
+  function localized(
+    az?: string | null,
     en?: string | null,
-    ru?: string | null
+    ru?: string | null,
   ) {
-    if (language === 'en') {
-      return en?.trim() || az || ''
+    return language === 'en'
+      ? en?.trim() || az || ''
+      : language === 'ru'
+        ? ru?.trim() || az || ''
+        : az || ''
+  }
+
+  useEffect(() => {
+    const dialog = editorRef.current
+
+    if (!dialog) return
+
+    if (editorOpen && !dialog.open) {
+      dialog.showModal()
+      dialog.scrollTop = 0
     }
 
-    if (language === 'ru') {
-      return ru?.trim() || az || ''
+    if (!editorOpen && dialog.open) {
+      dialog.close()
     }
+  }, [editorOpen])
 
-    return az || ''
-  }
+  useEffect(() => {
+    if (!returnSlug || editorOpen || isFetching) return
 
-  // ==========================================
-  // FORM SAHƏLƏRİNİN İDARƏ EDİLMƏSİ
-  // ==========================================
+    const category = data?.categories?.find(
+      (item) => item.slug === returnSlug
+    )
 
-  function updateField(
-    field: keyof typeof initialForm,
-    value: string
-  ) {
-    setForm((previous) => ({
-      ...previous,
-      [field]: value,
-    }))
-  }
+    if (!category) return
 
-  function handleNameChange(value: string) {
-    setForm((previous) => ({
-      ...previous,
-      name: value,
-      slug:
-        editingId === null
-          ? generateSlug(value).slice(0, 120).replace(/-+$/, '')
-          : previous.slug,
-    }))
-  }
+    const frame = requestAnimationFrame(() => {
+      setHighlightedId(category.id)
 
-  // ==========================================
-  // FORMUN TƏMİZLƏNMƏSİ
-  // ==========================================
+      document
+        .getElementById(`admin-category-${category.id}`)
+        ?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+        })
 
-  const resetForm = () => {
+      setReturnSlug('')
+    })
+
+    return () => cancelAnimationFrame(frame)
+  }, [data, editorOpen, isFetching, returnSlug])
+
+  useEffect(() => {
+    if (!success) return
+
+    const timer = setTimeout(() => {
+      setSuccess('')
+    }, 4500)
+
+    return () => clearTimeout(timer)
+  }, [success])
+
+  function openNew() {
     setForm(initialForm)
     setEditingId(null)
+    setFormLanguage('az')
+    setError('')
+    setSuccess('')
+    setEditorOpen(true)
   }
 
-  // ==========================================
-  // KATEQORİYA YARATMAQ VƏ YENİLƏMƏK
-  // ==========================================
-
-  const handleSubmit = async (
-    event: FormEvent<HTMLFormElement>
-  ) => {
-    event.preventDefault()
-
-    if (operationInProgress) return
-
-    setSuccessMessage('')
-    setErrorMessage('')
-
-    if (!form.name.trim() || !form.slug.trim()) {
-      setErrorMessage('requiredFields')
-      return
-    }
-
-    if (
-      !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(
-        form.slug.trim()
-      )
-    ) {
-      setErrorMessage('invalidSlug')
-      return
-    }
-
-    try {
-      const categoryData = {
-        name: form.name.trim(),
-        name_en: form.name_en.trim() || null,
-        name_ru: form.name_ru.trim() || null,
-
-        slug: form.slug.trim(),
-
-        description: form.description.trim(),
-        description_en:
-          form.description_en.trim() || null,
-        description_ru:
-          form.description_ru.trim() || null,
-      }
-
-      if (editingId !== null) {
-        await updateCategory({
-          id: editingId,
-          ...categoryData,
-        }).unwrap()
-
-        setSuccessMessage('updateSuccess')
-      } else {
-        await createCategory(categoryData).unwrap()
-
-        setSuccessMessage('createSuccess')
-      }
-
-      resetForm()
-    } catch {
-      setErrorMessage('saveError')
-    }
-  }
-
-  // ==========================================
-  // REDAKTƏ REJİMİ
-  // ==========================================
-
-  const handleEdit = (category: Category) => {
-    if (operationInProgress) return
-
+  function openEdit(category: Category) {
     setEditingId(category.id)
 
     setForm({
       name: category.name,
       name_en: category.name_en ?? '',
       name_ru: category.name_ru ?? '',
-
       slug: category.slug,
-
       description: category.description ?? '',
       description_en: category.description_en ?? '',
       description_ru: category.description_ru ?? '',
     })
 
-    setSuccessMessage('')
-    setErrorMessage('')
+    setFormLanguage('az')
+    setError('')
+    setSuccess('')
+    setEditorOpen(true)
   }
 
-  // ==========================================
-  // KATEQORİYANIN SİLİNMƏSİ
-  // ==========================================
+  function closeEditor() {
+    if (busy) return
 
-  const handleDelete = async (category: Category) => {
-    if (operationInProgress) return
+    setEditorOpen(false)
+    setError('')
+  }
 
-    const confirmed = window.confirm(
-      text.confirmDelete(
-        localizedText(
-          category.name,
-          category.name_en,
-          category.name_ru
-        )
-      )
-    )
+  async function handleSave(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
 
-    if (!confirmed) return
+    if (busy) return
 
-    setSuccessMessage('')
-    setErrorMessage('')
-    setDeletingId(category.id)
+    setError('')
+    setSuccess('')
+
+    if (!form.name.trim() || !form.slug.trim()) {
+      setFormLanguage('az')
+      setError(text.required)
+      return
+    }
+
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(form.slug.trim())) {
+      setFormLanguage('az')
+      setError(text.invalidSlug)
+      return
+    }
+
+    const payload = {
+      name: form.name.trim(),
+      name_en: form.name_en.trim() || null,
+      name_ru: form.name_ru.trim() || null,
+      slug: form.slug.trim(),
+      description: form.description.trim(),
+      description_en: form.description_en.trim() || null,
+      description_ru: form.description_ru.trim() || null,
+    }
 
     try {
-      await deleteCategory(category.id).unwrap()
+      if (editingId !== null) {
+        await updateCategory({
+          id: editingId,
+          ...payload,
+        }).unwrap()
 
-      setSuccessMessage('deleteSuccess')
-
-      if (editingId === category.id) {
-        resetForm()
+        setSuccess(text.updated)
+      } else {
+        await createCategory(payload).unwrap()
+        setSuccess(text.created)
       }
+
+      setEditorOpen(false)
+      await refetch()
+      setReturnSlug(payload.slug)
     } catch {
-      setErrorMessage('deleteError')
-    } finally {
-      setDeletingId(null)
+      setError(text.error)
     }
   }
 
-  // ==========================================
-  // İSTİFADƏÇİ İNTERFEYSİ
-  // ==========================================
+  async function handleConfirmDelete() {
+    if (!pendingDelete || busy) return
+
+    setError('')
+    setSuccess('')
+
+    try {
+      await deleteCategory(pendingDelete.id).unwrap()
+
+      setSuccess(text.deleted)
+      setPendingDelete(null)
+
+      void refetch()
+    } catch (err: unknown) {
+      setPendingDelete(null)
+
+      if (
+        typeof err === 'object' &&
+        err !== null &&
+        'status' in err &&
+        err.status === 409
+      ) {
+        setError(text.blocked)
+      } else {
+        setError(text.error)
+      }
+    }
+  }
+
+  const nameField =
+    formLanguage === 'az'
+      ? 'name'
+      : formLanguage === 'en'
+        ? 'name_en'
+        : 'name_ru'
+
+  const descriptionField =
+    formLanguage === 'az'
+      ? 'description'
+      : formLanguage === 'en'
+        ? 'description_en'
+        : 'description_ru'
 
   return (
-    <section className="mt-10 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900">
+    <section className="mt-10 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 text-white">
 
-      {/* BAŞLIQ */}
-
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 p-6">
-
+      <div className="flex flex-wrap items-center justify-between gap-4 p-6">
         <div>
-
-          <div className="flex items-center gap-3">
-
+          <h2 className="flex items-center gap-3 text-2xl font-bold">
             <Layers className="text-emerald-400" />
-
-            <h2 className="text-xl font-bold">
-              {text.title}
-            </h2>
-
-          </div>
+            {text.title}
+          </h2>
 
           <p className="mt-2 text-sm text-slate-400">
             {text.subtitle}
           </p>
-
         </div>
 
-        <button
-          type="button"
-          onClick={() => refetch()}
-          disabled={isFetching || operationInProgress}
-          className="flex items-center gap-2 rounded-xl border border-slate-700 px-4 py-2 text-sm transition hover:border-emerald-400 hover:text-emerald-400 disabled:opacity-50"
-        >
-
-          <RefreshCw
-            size={17}
-            className={isFetching ? 'animate-spin' : ''}
-          />
-
-          {text.refresh}
-
-        </button>
-
-      </div>
-
-      {/* UĞUR MESAJI */}
-
-      {successMessage && (
-        <div
-          role="status"
-          className="m-6 flex items-center gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-400"
-        >
-
-          <CheckCircle2 size={22} />
-
-          {text[successMessage]}
-
-        </div>
-      )}
-
-      {/* XƏTA MESAJI */}
-
-      {errorMessage && (
-        <div
-          role="alert"
-          className="m-6 flex items-center gap-3 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-red-400"
-        >
-
-          <AlertCircle size={22} />
-
-          {text[errorMessage]}
-
-        </div>
-      )}
-
-      {/* KATEQORİYA FORMU */}
-
-      <form
-        onSubmit={handleSubmit}
-        className="m-6 rounded-2xl border border-slate-800 bg-slate-950/60 p-6"
-      >
-
-        <h3 className="mb-6 flex items-center gap-2 text-lg font-semibold">
-
-          {editingId !== null ? (
-            <Pencil size={20} className="text-sky-400" />
-          ) : (
-            <Plus size={20} className="text-emerald-400" />
-          )}
-
-          {editingId !== null
-            ? text.editCategory
-            : text.newCategory}
-
-        </h3>
-
-        {/* AZƏRBAYCAN DİLİ */}
-
-        <div className="mb-6 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-5">
-
-          <h4 className="mb-5 font-semibold text-emerald-400">
-            🇦🇿 AZ — {text.azerbaijani}
-          </h4>
-
-          <div className="grid gap-5 md:grid-cols-2">
-
-            <label className="block">
-
-              <span className="mb-2 block text-sm text-slate-300">
-                {text.name} (AZ) *
-              </span>
-
-              <input
-                type="text"
-                lang="az"
-                value={form.name}
-                onChange={(event) =>
-                  handleNameChange(event.target.value)
-                }
-                placeholder="Riyaziyyat"
-                maxLength={100}
-                required
-                disabled={operationInProgress}
-                className={inputClassName}
-              />
-
-            </label>
-
-            <label className="block">
-
-              <span className="mb-2 block text-sm text-slate-300">
-                {text.slug} *
-              </span>
-
-              <input
-                type="text"
-                value={form.slug}
-                onChange={(event) =>
-                  updateField(
-                    'slug',
-                    generateSlug(event.target.value)
-                      .slice(0, 120)
-                      .replace(/-+$/, '')
-                  )
-                }
-                placeholder="riyaziyyat"
-                maxLength={120}
-                required
-                disabled={operationInProgress}
-                className={inputClassName}
-              />
-
-            </label>
-
-          </div>
-
-          <label className="mt-5 block">
-
-            <span className="mb-2 block text-sm text-slate-300">
-              {text.description} (AZ)
-            </span>
-
-            <textarea
-              lang="az"
-              value={form.description}
-              onChange={(event) =>
-                updateField(
-                  'description',
-                  event.target.value
-                )
-              }
-              placeholder="Kateqoriya haqqında qısa məlumat..."
-              rows={3}
-              disabled={operationInProgress}
-              className={textareaClassName}
-            />
-
-          </label>
-
-        </div>
-
-        {/* İNGİLİS VƏ RUS DİLLƏRİ */}
-
-        <div className="grid gap-6 lg:grid-cols-2">
-
-          {/* İNGİLİS DİLİ */}
-
-          <div className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-5">
-
-            <h4 className="mb-5 font-semibold text-sky-400">
-              🇬🇧 EN — {text.english}
-            </h4>
-
-            <label className="block">
-
-              <span className="mb-2 block text-sm text-slate-300">
-                {text.name} (EN)
-              </span>
-
-              <input
-                type="text"
-                lang="en"
-                value={form.name_en}
-                onChange={(event) =>
-                  updateField(
-                    'name_en',
-                    event.target.value
-                  )
-                }
-                placeholder="Mathematics"
-                maxLength={100}
-                disabled={operationInProgress}
-                className={inputClassName}
-              />
-
-            </label>
-
-            <label className="mt-5 block">
-
-              <span className="mb-2 block text-sm text-slate-300">
-                {text.description} (EN)
-              </span>
-
-              <textarea
-                lang="en"
-                value={form.description_en}
-                onChange={(event) =>
-                  updateField(
-                    'description_en',
-                    event.target.value
-                  )
-                }
-                placeholder="A short description of the category..."
-                rows={3}
-                disabled={operationInProgress}
-                className={textareaClassName}
-              />
-
-            </label>
-
-          </div>
-
-          {/* RUS DİLİ */}
-
-          <div className="rounded-xl border border-violet-500/20 bg-violet-500/5 p-5">
-
-            <h4 className="mb-5 font-semibold text-violet-400">
-              🇷🇺 RU — {text.russian}
-            </h4>
-
-            <label className="block">
-
-              <span className="mb-2 block text-sm text-slate-300">
-                {text.name} (RU)
-              </span>
-
-              <input
-                type="text"
-                lang="ru"
-                value={form.name_ru}
-                onChange={(event) =>
-                  updateField(
-                    'name_ru',
-                    event.target.value
-                  )
-                }
-                placeholder="Математика"
-                maxLength={100}
-                disabled={operationInProgress}
-                className={inputClassName}
-              />
-
-            </label>
-
-            <label className="mt-5 block">
-
-              <span className="mb-2 block text-sm text-slate-300">
-                {text.description} (RU)
-              </span>
-
-              <textarea
-                lang="ru"
-                value={form.description_ru}
-                onChange={(event) =>
-                  updateField(
-                    'description_ru',
-                    event.target.value
-                  )
-                }
-                placeholder="Краткое описание категории..."
-                rows={3}
-                disabled={operationInProgress}
-                className={textareaClassName}
-              />
-
-            </label>
-
-          </div>
-
-        </div>
-
-        {/* TƏRCÜMƏ HAQQINDA MƏLUMAT */}
-
-        <p className="mt-5 text-sm leading-relaxed text-slate-400">
-          {text.translationHint}
-        </p>
-
-        {/* FORM DÜYMƏLƏRİ */}
-
-        <div className="mt-6 flex flex-wrap gap-3">
-
+        <div className="flex flex-wrap gap-3">
           <button
-            type="submit"
-            disabled={operationInProgress}
-            className="flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-50"
+            type="button"
+            onClick={openNew}
+            disabled={busy}
+            className="flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 font-semibold text-slate-950 hover:bg-emerald-400"
           >
-
-            {creating || updating ? (
-              <LoaderCircle
-                size={18}
-                className="animate-spin"
-              />
-            ) : editingId !== null ? (
-              <Pencil size={18} />
-            ) : (
-              <Plus size={18} />
-            )}
-
-            {creating || updating
-              ? text.saving
-              : editingId !== null
-                ? text.saveChanges
-                : text.create}
-
+            <Plus size={19} />
+            {text.create}
           </button>
 
-          {editingId !== null && (
-            <button
-              type="button"
-              onClick={() => {
-                resetForm()
-                setErrorMessage('')
-                setSuccessMessage('')
-              }}
-              disabled={operationInProgress}
-              className="flex items-center gap-2 rounded-xl border border-slate-700 px-5 py-3 text-slate-300 transition hover:bg-slate-800 disabled:opacity-50"
-            >
-
-              <X size={18} />
-
-              {text.cancel}
-
-            </button>
-          )}
-
+          <button
+            type="button"
+            onClick={() => refetch()}
+            disabled={busy || isFetching}
+            className="flex items-center gap-2 rounded-xl border border-slate-700 px-4 py-3"
+          >
+            <RefreshCw
+              size={17}
+              className={isFetching ? 'animate-spin' : ''}
+            />
+            {text.refresh}
+          </button>
         </div>
+      </div>
 
-      </form>
+      {success && (
+        <div
+          role="status"
+          className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-xl border border-emerald-500/40 bg-slate-900 p-4 text-emerald-400 shadow-xl"
+        >
+          <CheckCircle2 size={22} />
+          {success}
+        </div>
+      )}
 
-      {/* KATEQORİYALARIN SİYAHISI */}
+      {error && !editorOpen && (
+        <div
+          role="alert"
+          className="m-6 flex items-center justify-between rounded-xl bg-red-500/10 p-4 text-red-400"
+        >
+          {error}
 
-      {isLoading ? (
+          <button
+            type="button"
+            onClick={() => setError('')}
+            aria-label={text.cancel}
+          >
+            <X size={20} />
+          </button>
+        </div>
+      )}
 
-        <div className="flex items-center justify-center gap-3 p-12 text-emerald-400">
-
-          <LoaderCircle className="animate-spin" />
-
+      {isLoading && (
+        <div className="p-12 text-center text-slate-400">
+          <Loader2 className="mx-auto mb-3 animate-spin" />
           {text.loading}
-
         </div>
+      )}
 
-      ) : isError ? (
+      {isError && (
+        <p className="p-6 text-red-400">
+          {text.error}
+        </p>
+      )}
 
-        <div className="flex items-center justify-center gap-3 p-12 text-red-400">
+      {!isLoading && !isError && categories.length === 0 && (
+        <p className="p-10 text-center text-slate-400">
+          {text.empty}
+        </p>
+      )}
 
-          <AlertCircle />
-
-          {text.loadError}
-
-        </div>
-
-      ) : (
-
+      {categories.length > 0 && (
         <div className="overflow-x-auto">
-
-          <table className="w-full min-w-[850px] text-left">
-
-            <thead className="bg-slate-950/60 text-sm text-slate-400">
-
+          <table className="w-full text-left">
+            <thead className="bg-slate-950 text-sm text-slate-400">
               <tr>
-
-                <th className="px-6 py-4">
-                  {text.id}
-                </th>
-
-                <th className="px-6 py-4">
-                  {text.category}
-                </th>
-
-                <th className="px-6 py-4">
-                  {text.slugColumn}
-                </th>
-
-                <th className="px-6 py-4">
-                  {text.descriptionColumn}
-                </th>
-
-                <th className="px-6 py-4">
-                  {text.actions}
-                </th>
-
+                <th className="p-5">ID</th>
+                <th className="p-5">{text.name}</th>
+                <th className="p-5">Slug</th>
+                <th className="p-5">{text.description}</th>
+                <th className="p-5">{text.actions}</th>
               </tr>
-
             </thead>
 
             <tbody>
+              {categories.map((category) => {
+                const description = localized(
+                  category.description,
+                  category.description_en,
+                  category.description_ru,
+                )
 
-              {categories.length === 0 ? (
-
-                <tr>
-
-                  <td
-                    colSpan={5}
-                    className="p-12 text-center text-slate-400"
-                  >
-
-                    {text.empty}
-
-                  </td>
-
-                </tr>
-
-              ) : (
-
-                categories.map((category) => (
-
+                return (
                   <tr
                     key={category.id}
-                    className="border-t border-slate-800 transition hover:bg-slate-800/50"
+                    id={`admin-category-${category.id}`}
+                    className={`border-t border-slate-800 transition ${
+                      highlightedId === category.id
+                        ? 'bg-emerald-500/15 ring-1 ring-inset ring-emerald-400'
+                        : 'hover:bg-slate-800/50'
+                    }`}
                   >
-
-                    <td className="px-6 py-5 text-slate-400">
+                    <td className="p-5 text-slate-400">
                       #{category.id}
                     </td>
 
-                    {/* DİLƏ UYĞUN KATEQORİYA ADI */}
-
-                    <td className="px-6 py-5">
-
-                      <div className="font-semibold text-white">
-
-                        {localizedText(
+                    <td className="p-5">
+                      <p className="font-bold">
+                        {localized(
                           category.name,
                           category.name_en,
-                          category.name_ru
+                          category.name_ru,
                         )}
+                      </p>
 
-                      </div>
-
-                      {/* TƏRCÜMƏ VƏZİYYƏTİ */}
-
-                      <div className="mt-2 flex flex-wrap gap-1">
-
-                        <span className="rounded bg-emerald-500/10 px-2 py-1 text-xs text-emerald-400">
+                      <div className="mt-2 flex gap-2 text-xs">
+                        <span className="text-emerald-400">
                           AZ
                         </span>
 
-                        <span
-                          className={`rounded px-2 py-1 text-xs ${
-                            category.name_en?.trim() &&
-                            category.description_en?.trim()
-                              ? 'bg-emerald-500/10 text-emerald-400'
-                              : 'bg-slate-800 text-slate-500'
-                          }`}
-                        >
+                        <span className={
+                          category.name_en && category.description_en
+                            ? 'text-emerald-400'
+                            : 'text-slate-500'
+                        }>
                           EN
                         </span>
 
-                        <span
-                          className={`rounded px-2 py-1 text-xs ${
-                            category.name_ru?.trim() &&
-                            category.description_ru?.trim()
-                              ? 'bg-emerald-500/10 text-emerald-400'
-                              : 'bg-slate-800 text-slate-500'
-                          }`}
-                        >
+                        <span className={
+                          category.name_ru && category.description_ru
+                            ? 'text-emerald-400'
+                            : 'text-slate-500'
+                        }>
                           RU
                         </span>
-
                       </div>
-
                     </td>
 
-                    {/* SLUG */}
-
-                    <td
-                      translate="no"
-                      className="px-6 py-5 text-sm text-emerald-400"
-                    >
+                    <td className="p-5 text-emerald-400">
                       {category.slug}
                     </td>
 
-                    {/* DİLƏ UYĞUN AÇIQLAMA */}
+                    <td className="max-w-sm p-5 text-sm text-slate-400">
+                      <p className="line-clamp-3 whitespace-pre-wrap">
+                        {description || '—'}
+                      </p>
 
-                    <td className="max-w-xs px-6 py-5 text-sm text-slate-400">
+                      {description.length > 180 && (
+                        <details className="mt-2">
+                          <summary className="cursor-pointer text-emerald-400">
+                            {text.more}
+                          </summary>
 
-  <div className="line-clamp-3 break-words">
-    {localizedText(
-      category.description,
-      category.description_en,
-      category.description_ru
-    ) || '—'}
-  </div>
+                          <p className="mt-3 whitespace-pre-wrap leading-relaxed">
+                            {description}
+                          </p>
+                        </details>
+                      )}
+                    </td>
 
-</td>
-
-                    {/* ƏMƏLİYYATLAR */}
-
-                    <td className="px-6 py-5">
-
+                    <td className="p-5">
                       <div className="flex flex-wrap gap-2">
 
-                        {/* REDAKTƏ ET */}
-
                         <button
                           type="button"
-                          onClick={() => handleEdit(category)}
-                          disabled={
-                            operationInProgress || isFetching
-                          }
-                          className="flex items-center gap-2 rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-xs font-semibold text-sky-400 transition hover:bg-sky-500/20 disabled:opacity-50"
+                          onClick={() => openEdit(category)}
+                          disabled={busy}
+                          className="flex items-center gap-2 rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-sky-400"
                         >
-
-                          <Pencil size={15} />
-
+                          <Pencil size={16} />
                           {text.edit}
-
                         </button>
 
-                        {/* SİL */}
-
                         <button
                           type="button"
-                          onClick={() => handleDelete(category)}
-                          disabled={
-                            operationInProgress || isFetching
-                          }
-                          className="flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs font-semibold text-red-400 transition hover:bg-red-500/20 disabled:opacity-50"
+                          onClick={() => setPendingDelete(category)}
+                          disabled={busy}
+                          className="flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-red-400"
                         >
-
-                          {deletingId === category.id ? (
-                            <LoaderCircle
-                              size={15}
-                              className="animate-spin"
-                            />
-                          ) : (
-                            <Trash2 size={15} />
-                          )}
-
-                          {deletingId === category.id
-                            ? text.deleting
-                            : text.delete}
-
+                          <Trash2 size={16} />
+                          {text.delete}
                         </button>
 
                       </div>
-
                     </td>
-
                   </tr>
-
-                ))
-
-              )}
-
+                )
+              })}
             </tbody>
-
           </table>
 
+          <p className="border-t border-slate-800 p-5 text-sm text-slate-400">
+            {text.total}: {categories.length}
+          </p>
         </div>
-
       )}
 
-      {!isLoading && !isError && (
-        <div className="border-t border-slate-800 p-5 text-sm text-slate-400">
+      <dialog
+        ref={editorRef}
+        onCancel={(event) => {
+          event.preventDefault()
+          closeEditor()
+        }}
+        className="fixed inset-0 m-auto max-h-[92dvh] w-[95%] max-w-4xl overflow-y-auto rounded-3xl border border-slate-700 bg-slate-900 p-6 text-white shadow-2xl backdrop:bg-black/75"
+      >
+        <div className="mb-6 flex items-center justify-between border-b border-slate-700 pb-5">
 
-          {text.total}: {categories.length}
+          <h2 className="text-2xl font-bold text-emerald-400">
+            {editingId !== null ? text.edit : text.create}
+          </h2>
 
+          <button
+            type="button"
+            onClick={closeEditor}
+            disabled={busy}
+          >
+            <X size={24} />
+          </button>
         </div>
+
+        {error && (
+          <div role="alert" className="mb-5 rounded-xl bg-red-500/10 p-4 text-red-400">
+            {error}
+          </div>
+        )}
+
+        <div className="mb-6 flex gap-3">
+          {languages.map((item) => (
+            <button
+              key={item}
+              type="button"
+              onClick={() => setFormLanguage(item)}
+              className={`rounded-xl px-6 py-3 font-bold ${
+                formLanguage === item
+                  ? 'bg-emerald-500 text-slate-950'
+                  : 'bg-slate-800 text-slate-400'
+              }`}
+            >
+              {item.toUpperCase()}
+            </button>
+          ))}
+        </div>
+
+        <form onSubmit={handleSave} className="space-y-5">
+
+          <label className="block">
+            <span className="mb-2 block text-sm text-slate-300">
+              {text.name}
+            </span>
+
+            <input
+              value={form[nameField]}
+              maxLength={100}
+              className={inputClass}
+              onChange={(event) => {
+                const value = event.target.value
+
+                setForm((previous) => ({
+                  ...previous,
+                  [nameField]: value,
+                  slug:
+                    nameField === 'name' && editingId === null
+                      ? generateSlug(value)
+                      : previous.slug,
+                }))
+              }}
+            />
+          </label>
+
+          {formLanguage === 'az' && (
+            <label className="block">
+              <span className="mb-2 block text-sm text-slate-300">
+                {text.slug}
+              </span>
+
+              <input
+                value={form.slug}
+                maxLength={120}
+                className={inputClass}
+                onChange={(event) => {
+                  setForm((previous) => ({
+                    ...previous,
+                    slug: event.target.value,
+                  }))
+                }}
+              />
+            </label>
+          )}
+
+          <label className="block">
+            <span className="mb-2 block text-sm text-slate-300">
+              {text.description}
+            </span>
+
+            <textarea
+              rows={9}
+              value={form[descriptionField]}
+              className={inputClass}
+              onChange={(event) => {
+                setForm((previous) => ({
+                  ...previous,
+                  [descriptionField]: event.target.value,
+                }))
+              }}
+            />
+          </label>
+
+          <div className="flex gap-3 border-t border-slate-800 pt-5">
+            <button
+              type="submit"
+              disabled={busy}
+              className="flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 font-semibold text-slate-950 hover:bg-emerald-400 disabled:opacity-50"
+            >
+              <CheckCircle2 size={20} />
+              {busy ? text.saving : text.save}
+            </button>
+
+            <button
+              type="button"
+              onClick={closeEditor}
+              disabled={busy}
+              className="rounded-xl border border-slate-700 px-6 py-3"
+            >
+              {text.cancel}
+            </button>
+          </div>
+
+        </form>
+      </dialog>
+
+      {pendingDelete && (
+        <ConfirmDelete
+          name={localized(
+            pendingDelete.name,
+            pendingDelete.name_en,
+            pendingDelete.name_ru,
+          )}
+          isDeleting={deleting}
+          onConfirm={handleConfirmDelete}
+          onCancel={() => setPendingDelete(null)}
+        />
       )}
 
     </section>
