@@ -983,9 +983,10 @@ header a[href="/admin"]:hover,
 header a[href="/admin"]:active,
 header a[href="/admin"]:focus {
     color: #FFFF00 !important;
-    background-color: #C9FF80 !important;
+    background-color: #101010 !important;
 }
 
 header a[href="/admin"] svg {
     color: #FFFF00 !important;
 }
+
