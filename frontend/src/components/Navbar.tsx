@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useSelector, useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
@@ -267,7 +267,7 @@ function Navbar() {
               {user.role === 'admin' && (
                 <Link
                   to="/admin"
-                  className={solidButton}
+                  className={solidButton} style={{ color: "#000000" }}
                 >
                   <ShieldCheck size={19} />
 
@@ -382,7 +382,7 @@ function Navbar() {
                   <Link
                     to="/admin"
                     onClick={() => setMenuOpen(false)}
-                    className={solidButton}
+                    className={solidButton} style={{ color: "#000000" }}
                   >
                     <ShieldCheck size={19} />
 
